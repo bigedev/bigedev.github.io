@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>管理终端隐私政策 · com.nanshecun.idmanagerpad</title>
+<meta name="description" content="管理终端（com.nanshecun.idmanagerpad）隐私政策。数据留在本机，开发者不运营服务器。">
+<meta name="robots" content="index, follow">
+<style>
+  :root {
+    --bg: #f6faf7;
+    --card: #ffffff;
+    --ink: #17241d;
+    --ink-soft: #4b6255;
+    --line: #dfe9e3;
+    --accent: #0e6b45;
+    --accent-soft: #eaf6ef;
+    --warn-bg: #fdf7e8;
+    --warn-line: #e8d5a6;
+    --code-bg: #eef4f0;
+    --shadow: 0 1px 2px rgba(16, 40, 28, .06), 0 8px 24px rgba(16, 40, 28, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1613;
+      --card: #161f1a;
+      --ink: #e6efe9;
+      --ink-soft: #a9bcb1;
+      --line: #2a3a31;
+      --accent: #6fd8a8;
+      --accent-soft: #1b2a22;
+      --warn-bg: #2b2517;
+      --warn-line: #4a3f22;
+      --code-bg: #1d2823;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .skip {
+    position: absolute; left: -9999px; top: 0; padding: 10px 16px;
+    background: var(--accent); color: #fff; border-radius: 0 0 8px 0; z-index: 20;
+  }
+  .skip:focus { left: 0; }
+
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-inner {
+    max-width: 900px; margin: 0 auto; padding: 10px 20px;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { font-weight: 700; letter-spacing: .02em; }
+  .brand span { color: var(--accent); }
+  nav.tabs { margin-left: auto; display: flex; gap: 6px; }
+  nav.tabs a {
+    padding: 5px 12px; border-radius: 999px; font-size: 14px;
+    color: var(--ink-soft); border: 1px solid transparent;
+  }
+  nav.tabs a:hover { background: var(--accent-soft); color: var(--accent); text-decoration: none; }
+
+  main { max-width: 900px; margin: 0 auto; padding: 28px 20px 72px; }
+
+  .intro {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 22px 24px; box-shadow: var(--shadow); margin-bottom: 28px;
+  }
+  .intro h1 { font-size: 24px; margin: 0 0 8px; letter-spacing: .01em; }
+  .intro p { margin: 8px 0 0; color: var(--ink-soft); }
+
+  article.policy {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 28px 28px 8px; box-shadow: var(--shadow); margin-bottom: 32px;
+    scroll-margin-top: 72px;
+  }
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 8px 18px;
+    font-size: 14px; color: var(--ink-soft);
+    margin: 0 0 4px; padding-bottom: 16px; border-bottom: 1px solid var(--line);
+  }
+  .meta b { color: var(--ink); font-weight: 600; }
+  article.policy h3 {
+    font-size: 17px; margin: 26px 0 8px; padding-left: 10px;
+    border-left: 3px solid var(--accent); line-height: 1.4;
+  }
+  article.policy p { margin: 10px 0; }
+  article.policy ul, article.policy ol { margin: 10px 0; padding-left: 1.35em; }
+  article.policy li { margin: 6px 0; }
+
+  code {
+    background: var(--code-bg); border-radius: 4px; padding: 1px 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .9em;
+  }
+  .nb { white-space: nowrap; }
+
+  .table-wrap { overflow-x: auto; margin: 14px 0 18px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 520px; }
+  th, td { border: 1px solid var(--line); padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; white-space: nowrap; }
+  tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }
+
+  .note {
+    background: var(--warn-bg); border: 1px solid var(--warn-line);
+    border-radius: 10px; padding: 14px 16px; margin: 16px 0;
+    font-size: 15px;
+  }
+  .note strong { display: block; margin-bottom: 4px; }
+
+  footer.bottom {
+    max-width: 900px; margin: 0 auto; padding: 0 20px 56px;
+    color: var(--ink-soft); font-size: 14px; line-height: 1.9;
+  }
+  .top-link { display: inline-block; margin-top: 8px; }
+
+  @media (max-width: 600px) {
+    article.policy { padding: 22px 18px 4px; border-radius: 12px; scroll-margin-top: 108px; }
+    .intro { padding: 18px; }
+    body { font-size: 15.5px; }
+    .top-inner { padding: 8px 16px; row-gap: 6px; }
+    nav.tabs { margin-left: 0; }
+  }
+
+  @media print {
+    /* 打印一律浅色底，避免深色模式下导出成黑底纸条 */
+    :root {
+      --bg: #fff; --card: #fff; --ink: #000; --ink-soft: #444; --line: #bbb;
+      --accent: #0a5c3b; --accent-soft: #f4f4f4; --code-bg: #f4f4f4;
+      --warn-bg: #faf7ec; --warn-line: #d9d2bb; --shadow: none;
+    }
+    header.top, .skip, .top-link { display: none; }
+    body { background: #fff; }
+    article.policy { box-shadow: none; border: none; padding: 0; margin: 0; }
+    .intro { border: none; box-shadow: none; padding: 0; margin-bottom: 16px; }
+    .table-wrap { overflow: visible; }
+    table { min-width: 0; font-size: 12px; }
+    article.policy h3 { break-after: avoid; }
+    tr, .note { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">管理终端 <span>· 隐私政策</span></div>
+    <nav class="tabs" aria-label="页面导航">
+      <a href="#content">正文</a>
+      <a href="#contact">联系我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+
+  <section class="intro">
+    <h1>管理终端隐私政策</h1>
+    <p>本应用是会议 / 活动保障场景的平板管理端，<b>数据留在本机</b>；开发者不运营服务器，不接收、不存储你的个人信息。</p>
+    <p>应用内<b>未集成</b>统计、广告、推送、崩溃上报等第三方 SDK。最新版本 v1　·　生效日期 <span class="nb">2026-12-08</span>。</p>
+  </section>
+
+  <article class="policy" id="policy">
+    <p class="meta">
+      <span>包名 <code>com.nanshecun.idmanagerpad</code></span>
+      <span>设备形态 tablet / 2in1</span>
+      <span>开发者 <b>卢斌</b></span>
+      <span>生效日期 <b>2026-12-08</b></span>
+      <span>版本 <b>v1</b></span>
+    </p>
+
+    <p>管理终端是会议 / 活动保障场景的平板管理端，提供制验同步、权限图表与坐席显示等功能。</p>
+    <p>本应用的处理原则是<b>数据留在本机</b>：开发者不运营服务器，不接收、不存储你的任何个人信息。</p>
+
+    <h3>一、我们收集哪些信息、用来做什么</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>使用场景</th><th>涉及的信息</th><th>用途</th><th>是否必需</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>制证库 / 查验库同步</td><td>活动、人员、证件类别、单位、坐席等业务数据（含你选择导入的数据库文件）</td><td>在本机形成可查询、可统计的数据副本</td><td>使用同步功能时必需</td></tr>
+          <tr><td>权限图表</td><td>区域、权限编组、证件类别及绑定关系</td><td>展示与校验通行权限</td><td>必需</td></tr>
+          <tr><td>坐席显示</td><td>参会人员姓名、坐席号、报到状态</td><td>实时呈现报到情况</td><td>必需</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>上述信息<b>全部在你的设备上处理</b>，开发者无法访问。</p>
+
+    <h3>二、敏感个人信息的单独说明</h3>
+    <p>人员姓名、证件编号、证件照片属于敏感个人信息，我们按以下方式处理：</p>
+    <ul>
+      <li><b>本地保存</b>：数据保存在应用沙箱的本地数据库（<code>identify.db</code>）与支持目录中，开发者不持有副本。</li>
+      <li><b>仅用于会务管理</b>：用于报到状态、坐席与权限的展示与校验，不用于身份画像、不用于训练模型、不做其他用途。</li>
+      <li><b>可删除</b>：你可以卸载应用来移除这些数据。</li>
+    </ul>
+
+    <h3>三、我们申请的权限</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>权限</th><th>授权方式</th><th>用途</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ohos.permission.INTERNET</code></td><td>安装时授予</td><td>运行本地 gRPC 服务，以及连接你配置的主 / 备服务器</td></tr>
+          <tr><td><code>ohos.permission.READ_MEDIA</code></td><td>使用时弹窗授权</td><td>读取并导入你选择的数据库文件</td></tr>
+          <tr><td><code>ohos.permission.WRITE_MEDIA</code></td><td>使用时弹窗授权</td><td>将本机数据库写入你选择的位置</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>应用<b>不申请</b>相机、NFC、联系人、位置、麦克风等与功能无关的权限。拒绝媒体读写权限后，数据库导入 / 导出不可用，其余功能仍可正常使用。</p>
+
+    <h3>四、数据存放在哪里、保存多久</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>数据</th><th>存放位置</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>查验数据库 <code>identify.db</code></td><td>应用支持目录</td><td>首次从应用内置资源复制</td></tr>
+          <tr><td><code>manager.ini</code></td><td>应用支持目录</td><td>终端、数据库与服务器配置，仅存本机</td></tr>
+          <tr><td><code>idmanager.json</code></td><td>应用支持目录</td><td>表格列模板</td></tr>
+          <tr><td>导出的数据库文件</td><td><b>你通过文件选择器指定的位置</b></td><td>无固定导出目录，由系统逐次授权</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>保存期限</b>：数据保存在你的设备上，直至你卸载应用。开发者不设独立的存储期限，也不保留任何副本。</p>
+
+    <h3>五、信息的共享、转让与公开披露</h3>
+    <ul>
+      <li>我们<b>不向开发者或任何第三方</b>提供、出售你的个人信息，应用内<b>未集成</b>统计、广告、推送、崩溃上报等第三方 SDK。</li>
+      <li>应用启动后会运行本地 gRPC 服务，并连接设置中配置的主 / 备服务器，默认地址为 <code>localhost:55237</code>。该地址由现场管理员配置，不是开发者服务器。</li>
+      <li>除法律法规要求或有权机关依法要求外，我们不会转让或公开披露你的个人信息。</li>
+    </ul>
+
+    <h3>六、你的权利</h3>
+    <ul>
+      <li><b>查阅与复制</b>：在应用内查看报到、坐席与权限等数据，并按需导出数据库。</li>
+      <li><b>更正</b>：在「配置」中修改终端、数据库与服务器地址；业务数据以你所在单位下发的数据为准。</li>
+      <li><b>删除</b>：卸载应用即可移除这些数据（将清除沙箱内全部数据）。</li>
+      <li><b>撤回授权</b>：在系统设置中关闭媒体读写权限即可撤回；撤回后导入 / 导出不可用，其余功能不受影响。</li>
+      <li><b>行使方式</b>：以上操作均可在应用内完成；也可通过 <a href="#contact">联系我们</a> 与我们沟通。</li>
+    </ul>
+
+    <h3>七、未成年人保护</h3>
+    <p>本应用是面向会议 / 活动保障工作人员的现场管理工具，不含社交、内容分发或推荐功能，<b>不针对未成年人</b>收集个人信息。</p>
+
+    <h3>八、信息安全</h3>
+    <ul>
+      <li>数据存放在应用沙箱内，受系统权限模型保护，其他应用无法直接读取。</li>
+      <li>建议你为设备设置锁屏密码 / 生物识别，并在设备遗失时及时远程锁定或擦除。</li>
+      <li>由于开发者不持有数据副本，设备侧的访问控制由设备持有人与你所在单位负责；如设备丢失或沙箱被越权访问，请立即卸载应用以移除本地数据。</li>
+      <li>若发现应用存在安全缺陷，请通过下方邮箱告知我们，我们会尽快修复并发布更新。</li>
+    </ul>
+
+    <h3>九、政策变更</h3>
+    <p>若本政策发生变更，我们会在应用内更新本页并提升版本号；涉及个人信息处理方式变化时，会重新征求你的同意。</p>
+
+    <h3 id="contact">十、联系我们</h3>
+    <p>对本政策或个人信息处理有任何疑问、意见或投诉，请联系：<b>eltorocn@qq.com</b>。我们会在收到后 15 个工作日内答复。</p>
+
+    <div class="note">
+      <strong>版本记录</strong>
+      v1（2026-12-08）初版。
+    </div>
+  </article>
+
+</main>
+
+<footer class="bottom">
+  <a class="top-link" href="#content">返回顶部</a>
+</footer>
+
+</body>
+</html>
