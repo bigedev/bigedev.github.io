@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>移动终端隐私政策 · com.nanshecun.idmobile</title>
-<meta name="description" content="移动终端（com.nanshecun.idmobile）隐私政策。数据留在本机，开发者不运营服务器。">
+<title>会易达查验移动终端隐私政策 · com.nanshecun.idmobile</title>
+<meta name="description" content="会易达查验移动终端（com.nanshecun.idmobile）隐私政策。数据留在本机，开发者不运营服务器；敏感个人信息已醒目标示。">
 <meta name="robots" content="index, follow">
 <style>
   :root {
@@ -15,8 +15,6 @@
     --line: #dfe9e3;
     --accent: #0e6b45;
     --accent-soft: #eaf6ef;
-    --warn-bg: #fdf7e8;
-    --warn-line: #e8d5a6;
     --code-bg: #eef4f0;
     --shadow: 0 1px 2px rgba(16, 40, 28, .06), 0 8px 24px rgba(16, 40, 28, .05);
   }
@@ -29,8 +27,6 @@
       --line: #2a3a31;
       --accent: #6fd8a8;
       --accent-soft: #1b2a22;
-      --warn-bg: #2b2517;
-      --warn-line: #4a3f22;
       --code-bg: #1d2823;
       --shadow: none;
     }
@@ -81,6 +77,9 @@
   }
   .intro h1 { font-size: 24px; margin: 0 0 8px; letter-spacing: .01em; }
   .intro p { margin: 8px 0 0; color: var(--ink-soft); }
+  /* 生效日期作为不可拆分的小块：窄屏也不把「生效日期」与日期拆到两行。 */
+  .intro-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; }
+  .intro-meta span { white-space: nowrap; }
 
   article.policy {
     background: var(--card); border: 1px solid var(--line); border-radius: 14px;
@@ -114,12 +113,34 @@
   th { background: var(--accent-soft); font-weight: 600; white-space: nowrap; }
   tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }
 
-  .note {
-    background: var(--warn-bg); border: 1px solid var(--warn-line);
-    border-radius: 10px; padding: 14px 16px; margin: 16px 0;
-    font-size: 15px;
+  /* ── 敏感个人信息：醒目展示（审核整改，2026-12-09）──────────────
+     审核要求以字体加粗、增大字号、醒目颜色突出处理的敏感个人信息。
+     这里用深红 + 加粗 + 增大字号 + 浅红底 + 左侧粗边框四重强调。 */
+  .sensitive {
+    background: #fdecea;
+    border-left: 5px solid #b3261e;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 14px 0 18px;
   }
-  .note strong { display: block; margin-bottom: 4px; }
+  .sensitive .label {
+    color: #b3261e;
+    font-weight: 800;
+    font-size: 19px;
+    line-height: 1.55;
+  }
+  .sensitive p { margin: 10px 0 0; font-weight: 600; color: #7f1d1a; }
+  .sensitive-term { color: #b3261e; font-weight: 800; font-size: 1.1em; }
+  @media (prefers-color-scheme: dark) {
+    .sensitive { background: #3a1613; border-left-color: #ff9b90; }
+    .sensitive .label, .sensitive-term { color: #ff9b90; }
+    .sensitive p { color: #ffc9c2; }
+  }
+  @media print {
+    .sensitive { background: #fff5f3; border-left-color: #b3261e; }
+    .sensitive .label, .sensitive-term { color: #b3261e; }
+    .sensitive p { color: #000; }
+  }
 
   footer.bottom {
     max-width: 900px; margin: 0 auto; padding: 0 20px 56px;
@@ -128,11 +149,34 @@
   .top-link { display: inline-block; margin-top: 8px; }
 
   @media (max-width: 600px) {
-    article.policy { padding: 22px 18px 4px; border-radius: 12px; scroll-margin-top: 108px; }
-    .intro { padding: 18px; }
+    /* 主要内容在手机上看（NFC 机型；平板多数无 NFC，2026-12-09 用户说明）⇒
+       表格必须整列可见：取消横向滚动与 min-width，压小字号与留白后让四列自适应。
+       宁可行高变高，也不要把「说明」列藏到屏幕外面 ✗。 */
+    article.policy { padding: 20px 12px 4px; border-radius: 12px; scroll-margin-top: 108px; }
+    .intro { padding: 16px; }
+    /* 24px 的 h1 在手机竖屏会折成两行（用户 2026-12-09 反馈）⇒ 窄屏收到 20px。 */
+    .intro h1 { font-size: 20px; letter-spacing: 0; }
     body { font-size: 15.5px; }
     .top-inner { padding: 8px 16px; row-gap: 6px; }
     nav.tabs { margin-left: 0; }
+    .table-wrap { overflow: visible; margin: 10px 0 16px; }
+    table { min-width: 0; width: 100%; table-layout: fixed; font-size: 12.5px; }
+    th, td { padding: 6px 6px; word-break: break-word; }
+    th { white-space: normal; }
+    /* 四列等宽会把「涉及的信息」压到 4~5 字宽、红色敏感词每行断三四个字 ⇒ 按内容分配列宽。 */
+    .tw-use th:nth-child(1) { width: 19%; }
+    .tw-use th:nth-child(2) { width: 37%; }
+    .tw-use th:nth-child(3) { width: 26%; }
+    .tw-use th:nth-child(4) { width: 18%; }
+    .tw-perm th:nth-child(1) { width: 28%; }
+    .tw-perm th:nth-child(2) { width: 24%; }
+    .tw-perm th:nth-child(3) { width: 48%; }
+    .tw-store th:nth-child(1) { width: 30%; }
+    .tw-store th:nth-child(2) { width: 28%; }
+    .tw-store th:nth-child(3) { width: 42%; }
+    .tw-use .sensitive-term { font-size: 1em; }
+    tbody tr:nth-child(even) td { background: transparent; }
+    tbody tr:nth-child(even) { background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }
   }
 
   @media print {
@@ -140,7 +184,7 @@
     :root {
       --bg: #fff; --card: #fff; --ink: #000; --ink-soft: #444; --line: #bbb;
       --accent: #0a5c3b; --accent-soft: #f4f4f4; --code-bg: #f4f4f4;
-      --warn-bg: #faf7ec; --warn-line: #d9d2bb; --shadow: none;
+      --shadow: none;
     }
     header.top, .skip, .top-link { display: none; }
     body { background: #fff; }
@@ -149,7 +193,7 @@
     .table-wrap { overflow: visible; }
     table { min-width: 0; font-size: 12px; }
     article.policy h3 { break-after: avoid; }
-    tr, .note { break-inside: avoid; }
+    tr { break-inside: avoid; }
   }
 </style>
 </head>
@@ -158,7 +202,7 @@
 
 <header class="top">
   <div class="top-inner">
-    <div class="brand">移动终端 <span>· 隐私政策</span></div>
+    <div class="brand">会易达查验移动终端 <span>· 隐私政策</span></div>
     <nav class="tabs" aria-label="页面导航">
       <a href="#content">正文</a>
       <a href="#contact">联系我们</a>
@@ -169,9 +213,10 @@
 <main id="content">
 
   <section class="intro">
-    <h1>移动终端隐私政策</h1>
+    <h1>会易达查验移动终端隐私政策</h1>
     <p>本应用是会议 / 活动保障场景的移动查验工具，<b>数据留在本机</b>；开发者不运营服务器，不接收、不存储你的个人信息。</p>
-    <p>应用内<b>未集成</b>统计、广告、推送、崩溃上报等第三方 SDK。最新版本 v1　·　生效日期 <span class="nb">2026-12-08</span>。</p>
+    <p>应用内<b>未集成</b>统计、广告、推送、崩溃上报等第三方 SDK。</p>
+    <p class="intro-meta"><span>生效日期 <span class="nb">2026-12-08</span></span></p>
   </section>
 
   <article class="policy" id="policy">
@@ -179,15 +224,14 @@
       <span>包名 <code>com.nanshecun.idmobile</code></span>
       <span>设备形态 phone / tablet</span>
       <span>开发者 <b>卢斌</b></span>
-      <span>生效日期 <b>2026-12-08</b></span>
-      <span>版本 <b>v1</b></span>
+      <!-- 日期只在简介区一处（2026-12-09），避免同屏重复。 -->
     </p>
 
-    <p>移动终端是会议 / 活动保障场景的移动查验终端，提供证件扫码与 NFC 读取、人脸采集与比对、查验记录本机保存，以及按现场配置向报到服务上报记录等功能。</p>
+    <p>会易达查验移动终端是会议 / 活动保障场景的证件查验与签到工具，提供证件扫码与 NFC 读取、人脸采集与比对、查验记录本机保存，以及按现场配置向报到服务上报记录等功能。</p>
     <p>本应用的处理原则是<b>数据留在本机</b>：开发者不运营服务器，不接收、不存储你的任何个人信息。</p>
 
     <h3>一、我们收集哪些信息、用来做什么</h3>
-    <div class="table-wrap">
+    <div class="table-wrap tw-use">
       <table>
         <thead>
           <tr><th>使用场景</th><th>涉及的信息</th><th>用途</th><th>是否必需</th></tr>
@@ -195,9 +239,9 @@
         <tbody>
           <tr><td>NFC 读卡</td><td>证件芯片 UID</td><td>生成报到 / 查验记录</td><td>使用读卡功能时必需</td></tr>
           <tr><td>扫码读证</td><td>条码 / 二维码中的证件编号</td><td>在本机人员库中匹配对应人员</td><td>使用扫码功能时必需</td></tr>
-          <tr><td>人脸采集与比对</td><td>现场采集的人脸图像及其特征值、比对相似度</td><td>完成「人证合一」判定</td><td>使用人脸查验时必需</td></tr>
-          <tr><td>查验留痕</td><td>人员姓名、证件类别、证件编号 / UID、时间、终端编号、比对结果</td><td>本机保存查验记录，供现场复核与导出</td><td>必需</td></tr>
-          <tr><td>现场服务连接</td><td>终端编号、主 / 备服务器地址、读卡器地址</td><td>连接你所在单位部署的报到服务</td><td>仅在使用联网上报时需要</td></tr>
+          <tr><td>人脸采集与比对</td><td><b class="sensitive-term">现场采集的人脸图像及其特征值、比对相似度</b></td><td>完成「人证合一」判定</td><td>使用人脸查验时必需</td></tr>
+          <tr><td>查验留痕</td><td><b class="sensitive-term">人员姓名、证件类别、证件编号 / UID</b>、时间、终端编号、比对结果</td><td>本机保存查验记录，供现场复核与导出</td><td>必需</td></tr>
+          <tr><td>现场服务连接</td><td>终端编号、主 / 备服务器地址</td><td>连接你所在单位部署的报到服务</td><td>仅在使用联网上报时需要</td></tr>
           <tr><td>运行排查</td><td>最近一次 NFC 标签日志</td><td>现场故障定位</td><td>不涉及敏感个人信息</td></tr>
         </tbody>
       </table>
@@ -205,7 +249,12 @@
     <p>上述信息<b>全部在你的设备上采集与处理</b>，开发者无法访问。</p>
 
     <h3>二、敏感个人信息的单独说明</h3>
-    <p>证件号码、证件图像与人脸图像属于敏感个人信息，我们按以下方式处理：</p>
+    <div class="sensitive" role="note" aria-label="敏感个人信息">
+      <div class="label">我们处理的敏感个人信息</div>
+      <p><span class="sensitive-term">证件号码、证件照片与证件图像、人脸图像及人脸特征值、比对相似度</span></p>
+      <p>以上信息属于<strong>敏感个人信息</strong>，只在本机采集与处理：人脸特征提取与比对由随应用安装的本地引擎（SeetaFace6）在设备内完成，不联网、不上传开发者。请在同意本政策前仔细阅读本节。</p>
+    </div>
+    <p>我们按以下方式处理这些敏感个人信息：</p>
     <ul>
       <li><b>本地处理</b>：人脸特征提取与比对由随应用安装的本地引擎（SeetaFace6）在设备内完成，不联网、不上传。</li>
       <li><b>仅用于查验</b>：人脸图像与特征值只用于与证件照片的一致性判定，不用于身份画像、不用于训练模型、不做其他用途。</li>
@@ -215,13 +264,13 @@
     </ul>
 
     <h3>三、我们申请的权限</h3>
-    <div class="table-wrap">
+    <div class="table-wrap tw-perm">
       <table>
         <thead>
           <tr><th>权限</th><th>授权方式</th><th>用途</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>ohos.permission.INTERNET</code></td><td>安装时授予</td><td>连接你所在单位配置的报到服务、本地 gRPC 服务与读卡器地址</td></tr>
+          <tr><td><code>ohos.permission.INTERNET</code></td><td>安装时授予</td><td>连接你所在单位配置的报到服务与本地 gRPC 服务</td></tr>
           <tr><td><code>ohos.permission.CAMERA</code></td><td>使用时弹窗授权</td><td>扫描条码 / 二维码；查验时采集证件或人脸图像。仅在打开对应页面时使用，退出页面即停止</td></tr>
           <tr><td><code>ohos.permission.NFC_TAG</code></td><td>安装时授予</td><td>读取参会证件的 NFC 芯片 UID，作为报到 / 查验凭据。仅在你点击读卡并靠近卡片时读取</td></tr>
         </tbody>
@@ -230,14 +279,14 @@
     <p>应用<b>不申请</b>联系人、位置、麦克风、短信、通话记录、卡模拟等与功能无关的权限，不在后台读取相机或 NFC。拒绝相机授权后，扫码与人脸采集不可用，其余功能仍可正常使用。</p>
 
     <h3>四、数据存放在哪里、保存多久</h3>
-    <div class="table-wrap">
+    <div class="table-wrap tw-store">
       <table>
         <thead>
           <tr><th>数据</th><th>存放位置</th><th>说明</th></tr>
         </thead>
         <tbody>
           <tr><td>查验数据库 <code>identify.db</code></td><td>应用支持目录</td><td>首次从应用内置资源复制；可切换为外部库</td></tr>
-          <tr><td>数据库路径 <code>dbfile.txt</code>、读卡器配置 <code>reader.ini</code></td><td>应用支持目录</td><td>仅存本机</td></tr>
+          <tr><td>数据库路径 <code>dbfile.txt</code></td><td>应用支持目录</td><td>仅存本机</td></tr>
           <tr><td>最近一次 NFC 标签日志 <code>taglogs.txt</code></td><td>应用支持目录</td><td>只读日志，只保留最近一次，不上传开发者</td></tr>
           <tr><td>人脸模型 <code>seeta_models/</code></td><td>应用文档目录</td><td>随应用解包，本地推理使用</td></tr>
           <tr><td>设置项（终端编号、主机 / 端口、主备服务器、后台人脸检测开关等）</td><td>应用沙箱 SharedPreferences</td><td>仅存本机</td></tr>
@@ -246,12 +295,13 @@
         </tbody>
       </table>
     </div>
-    <p><b>保存期限</b>：数据保存在你的设备上，直至你在应用内删除记录、切换或清理数据库，或卸载应用。开发者不设独立的存储期限，也不保留任何副本。</p>
+    <p><b>保存期限</b>：数据保存在你的设备上，直至你在应用内删除记录、切换或清理数据库，或卸载应用；已上报到你所在单位现场服务的记录，由该单位按其内部规定保存。开发者不设独立的存储期限，也不保留任何副本。</p>
+    <p><b>跨境传输</b>：上述数据<b>存储在你的设备与你所在单位部署的现场服务上</b>，开发者不接收、不存储，也不向境外提供或传输，<b>不涉及跨境传输</b>。</p>
 
     <h3>五、信息的共享、转让与公开披露</h3>
     <ul>
       <li>我们<b>不向开发者或任何第三方</b>提供、出售你的个人信息，应用内<b>未集成</b>统计、广告、推送、崩溃上报等第三方 SDK。</li>
-      <li>应用联网目标仅来自<b>现场配置</b>：设置页里的主 / 备报到服务、本地终端服务地址与读卡器地址。默认主机为 <code>localhost</code>，由现场管理员按实际部署修改。这些服务由<b>你所在单位</b>部署与运维，我们不参与其数据处理。</li>
+      <li>应用联网目标仅来自<b>现场配置</b>：设置页里的主 / 备报到服务与本地终端服务地址。默认主机为 <code>localhost</code>，由现场管理员按实际部署修改。这些服务由<b>你所在单位</b>部署与运维，我们不参与其数据处理。</li>
       <li>查验记录会在<b>首次连接成功</b>或<b>网络恢复</b>时重传尚未上传的记录，该行为由事件触发，不是定时自动上传；未配置现场服务时可完全离线使用。</li>
       <li>除法律法规要求或有权机关依法要求外，我们不会转让或公开披露你的个人信息。</li>
     </ul>
@@ -259,33 +309,35 @@
     <h3>六、你的权利</h3>
     <ul>
       <li><b>查阅与复制</b>：在「数据库管理」中查看查验记录，并按需导出到指定位置。</li>
-      <li><b>更正</b>：在「设置」中修改终端编号、服务器地址、读卡器参数；人员信息以你所在单位下发的数据为准。</li>
+      <li><b>更正</b>：在「设置」中修改终端编号与服务器地址；人员信息以你所在单位下发的数据为准。</li>
       <li><b>删除</b>：清理缓存、切换 / 清理本地数据库，或卸载应用（将清除沙箱内全部数据）。</li>
       <li><b>撤回授权</b>：在系统设置中关闭相机权限即可撤回；撤回后相关功能不可用，其余功能不受影响。</li>
+      <li><b>撤回同意</b>：如需撤回对本政策的同意，可在系统设置中清除本应用数据或卸载应用；清除后再次打开应用会重新征求同意。</li>
+      <li><b>无账号体系</b>：本应用不提供账号注册与登录，因此不涉及账号注销；以上操作均在设备本机完成。</li>
       <li><b>行使方式</b>：以上操作均可在应用内完成；也可通过 <a href="#contact">联系我们</a> 与我们沟通。</li>
     </ul>
 
     <h3>七、未成年人保护</h3>
-    <p>本应用是面向会议 / 活动保障工作人员的现场工具，不含社交、内容分发或推荐功能，<b>不针对未成年人</b>收集个人信息。</p>
+    <p>本应用是面向会议 / 活动保障工作人员的现场工具，不含社交、内容分发或推荐功能，<b>不针对未成年人</b>收集个人信息；也不收集儿童个人信息，因此不单独提供儿童隐私政策。</p>
 
     <h3>八、信息安全</h3>
     <ul>
       <li>数据存放在应用沙箱内，受系统权限模型保护，其他应用无法直接读取。</li>
+      <li>向现场管理员配置的报到服务上报查验记录时，使用 <b>TLS 加密通道</b>，并对服务端证书进行校验；未配置现场服务、或连接失败时不发送。</li>
       <li>建议你为设备设置锁屏密码 / 生物识别，并在设备遗失时及时远程锁定或擦除。</li>
       <li>由于开发者不持有数据副本，设备侧的访问控制由设备持有人与你所在单位负责；如设备丢失或沙箱被越权访问，请立即通过卸载应用或清理数据库移除本地数据。</li>
       <li>若发现应用存在安全缺陷，请通过下方邮箱告知我们，我们会尽快修复并发布更新。</li>
     </ul>
 
     <h3>九、政策变更</h3>
-    <p>若本政策发生变更，我们会在应用内更新本页并提升版本号；涉及个人信息处理方式变化时，会重新征求你的同意。</p>
+    <p>若本政策发生变更，我们会在应用内更新本页；涉及个人信息处理方式变化时，会重新征求你的同意。</p>
 
     <h3 id="contact">十、联系我们</h3>
-    <p>对本政策或个人信息处理有任何疑问、意见或投诉，请联系：<b>eltorocn@qq.com</b>。我们会在收到后 15 个工作日内答复。</p>
+    <p>本政策的个人信息处理者为<b>卢斌（个人开发者）</b>，联系方式：<b>eltorocn@qq.com</b>。对本政策或个人信息处理有任何疑问、意见或投诉，请通过上述邮箱联系我们，我们会在收到后 15 个工作日内答复。</p>
 
-    <div class="note">
-      <strong>版本记录</strong>
-      v1（2026-12-08）初版。
-    </div>
+    <!-- 更新政策时（2026-12-09 用户定，不要再加页尾更新记录）：
+         ① 日期行补「更新日期 YYYY-MM-DD」；② 简介再加一句「本次更新：…」；
+         ③ HTML 字节一变，SHA-256 随之变化，老用户升级后会重新被征求同意。 -->
   </article>
 
 </main>
