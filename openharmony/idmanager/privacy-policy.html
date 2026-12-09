@@ -114,6 +114,35 @@
   th { background: var(--accent-soft); font-weight: 600; white-space: nowrap; }
   tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }
 
+  /* ── 敏感个人信息：醒目展示（审核整改，2026-12-09）──────────────
+     审核要求以字体加粗、增大字号、醒目颜色突出处理的敏感个人信息。
+     这里用深红 + 加粗 + 增大字号 + 浅红底 + 左侧粗边框四重强调。 */
+  .sensitive {
+    background: #fdecea;
+    border-left: 5px solid #b3261e;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 14px 0 18px;
+  }
+  .sensitive .label {
+    color: #b3261e;
+    font-weight: 800;
+    font-size: 19px;
+    line-height: 1.55;
+  }
+  .sensitive p { margin: 10px 0 0; font-weight: 600; color: #7f1d1a; }
+  .sensitive-term { color: #b3261e; font-weight: 800; font-size: 1.1em; }
+  @media (prefers-color-scheme: dark) {
+    .sensitive { background: #3a1613; border-left-color: #ff9b90; }
+    .sensitive .label, .sensitive-term { color: #ff9b90; }
+    .sensitive p { color: #ffc9c2; }
+  }
+  @media print {
+    .sensitive { background: #fff5f3; border-left-color: #b3261e; }
+    .sensitive .label, .sensitive-term { color: #b3261e; }
+    .sensitive p { color: #000; }
+  }
+
   .note {
     background: var(--warn-bg); border: 1px solid var(--warn-line);
     border-radius: 10px; padding: 14px 16px; margin: 16px 0;
@@ -195,14 +224,19 @@
         <tbody>
           <tr><td>导入制证库（制验同步）</td><td>你选择的制证库文件中的活动、人员、证件类别、单位、坐席等业务数据</td><td>在本机形成可查询、可统计的数据副本</td><td>使用导入功能时必需</td></tr>
           <tr><td>权限图表</td><td>区域、权限编组、证件类别及绑定关系</td><td>展示与校验通行权限</td><td>必需</td></tr>
-          <tr><td>坐席显示</td><td>参会人员姓名、坐席号、报到状态</td><td>实时呈现报到情况</td><td>必需</td></tr>
+          <tr><td>坐席显示</td><td><b class="sensitive-term">参会人员姓名</b>、坐席号、报到状态</td><td>实时呈现报到情况</td><td>必需</td></tr>
         </tbody>
       </table>
     </div>
     <p>上述信息<b>全部在你的设备上处理</b>，开发者无法访问。</p>
 
     <h3>二、敏感个人信息的单独说明</h3>
-    <p>人员姓名、证件编号、证件照片属于敏感个人信息，我们按以下方式处理：</p>
+    <div class="sensitive" role="note" aria-label="敏感个人信息">
+      <div class="label">我们处理的敏感个人信息</div>
+      <p><span class="sensitive-term">人员姓名、证件编号、证件照片</span></p>
+      <p>以上信息属于<strong>敏感个人信息</strong>，只在本机导入与展示，不向开发者或任何第三方上传。请在同意本政策前仔细阅读本节。</p>
+    </div>
+    <p>我们按以下方式处理这些敏感个人信息：</p>
     <ul>
       <li><b>本地保存</b>：数据保存在应用沙箱的本地数据库（<code>identify.db</code>）与支持目录中，开发者不持有副本。</li>
       <li><b>仅用于会务管理</b>：用于报到状态、坐席与权限的展示与校验，不用于身份画像、不用于训练模型、不做其他用途。</li>
